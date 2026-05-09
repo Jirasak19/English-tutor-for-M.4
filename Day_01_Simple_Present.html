@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🌅 Day 1 — Simple Present | English Adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { overscroll-behavior:none; }
+body {
+  font-family: 'Mali', 'Quicksand', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #ffd6ff 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  padding: 12px;
+  color: #2d3436;
+  line-height: 1.5;
+}
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,.5), transparent 8%),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,.4), transparent 6%),
+    radial-gradient(circle at 50% 90%, rgba(255,255,255,.3), transparent 7%);
+}
+#app {
+  max-width: 480px; margin: 0 auto;
+  background: #fff;
+  border-radius: 28px;
+  padding: 22px 20px 28px;
+  box-shadow: 0 20px 60px rgba(108,92,231,.18);
+  min-height: calc(100vh - 24px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ----- Top bar ----- */
+.topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.day-pill {
+  background: linear-gradient(135deg,#6c5ce7,#fd79a8);
+  color:#fff; font-weight:700; font-size:13px;
+  padding:6px 14px; border-radius:999px;
+  letter-spacing:.5px;
+}
+.heart-bar { font-size:18px; letter-spacing:2px; }
+.progress-track { height:10px; background:#f1f2f6; border-radius:6px; overflow:hidden; margin-bottom:18px; }
+.progress-fill { height:100%; width:0%; background: linear-gradient(90deg,#6c5ce7,#fd79a8,#ffd6ff); border-radius:6px; transition: width .5s cubic-bezier(.34,1.56,.64,1); }
+
+/* ----- Sections ----- */
+.section { display:none; animation: pop .45s cubic-bezier(.34,1.56,.64,1); }
+.section.active { display:block; }
+@keyframes pop { from { opacity:0; transform: translateY(16px) scale(.98);} to { opacity:1; transform: translateY(0) scale(1);} }
+
+h1.title { font-size:26px; font-weight:700; line-height:1.2; margin-bottom:8px; background: linear-gradient(135deg,#6c5ce7,#fd79a8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+h2.subtitle { font-size:15px; color:#636e72; font-weight:500; margin-bottom:18px; }
+h3 { font-size:18px; font-weight:700; margin-bottom:10px; color:#2d3436; }
+
+.big-emoji { font-size:72px; text-align:center; display:block; margin: 8px 0 12px; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-3deg);} 50% { transform: translateY(-12px) rotate(3deg);} }
+
+.card { background:#fff; border:2px solid #f1f2f6; border-radius:18px; padding:16px; margin-bottom:12px; }
+.card.gradient {
+  background: linear-gradient(135deg,#faf9ff,#fff5fb);
+  border-color: #e9e6ff;
+}
+.card.success { background: linear-gradient(135deg,#d4f8e8,#e6fcef); border-color:#00b894; }
+.card.error { background: linear-gradient(135deg,#ffe0de,#ffeae6); border-color:#ff7675; }
+.card.hint { background: linear-gradient(135deg,#fff4d2,#ffe9b3); border-color:#fdcb6e; }
+
+.bullet { display:flex; gap:10px; align-items:flex-start; margin:8px 0; }
+.bullet-icon { font-size:22px; flex-shrink:0; }
+.bullet-text { flex:1; }
+.bullet-text small { display:block; color:#636e72; font-size:13px; margin-top:2px; }
+
+.example-line { background:#faf9ff; padding:10px 14px; border-radius:12px; border-left:4px solid #6c5ce7; margin:8px 0; font-size:15px; }
+.example-line b { color:#6c5ce7; }
+.example-line .th { display:block; color:#636e72; font-size:13px; margin-top:4px; }
+.example-line .note { display:block; color:#fd79a8; font-size:12px; font-weight:600; margin-top:4px; }
+
+/* ----- Buttons ----- */
+.btn {
+  display:block; width:100%;
+  padding: 15px 20px;
+  border:none; border-radius: 18px;
+  font-family:inherit; font-size:17px; font-weight:700;
+  cursor:pointer; transition: all .25s cubic-bezier(.34,1.56,.64,1);
+  margin-top: 12px;
+}
+.btn-primary {
+  background: linear-gradient(135deg,#6c5ce7,#a29bfe);
+  color:#fff;
+  box-shadow: 0 8px 18px rgba(108,92,231,.35);
+}
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 4px 10px rgba(108,92,231,.35); }
+.btn-secondary { background:#f1f2f6; color:#2d3436; }
+.btn-success { background: linear-gradient(135deg,#00b894,#55efc4); color:#fff; box-shadow: 0 8px 18px rgba(0,184,148,.3); }
+
+/* ----- MCQ options ----- */
+.q-stem { font-size:18px; font-weight:600; margin: 10px 0 16px; line-height:1.4; }
+.option {
+  display:block; width:100%;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  background:#fff;
+  border: 3px solid #f1f2f6;
+  border-radius: 16px;
+  font-family:inherit; font-size:16px; font-weight:600;
+  text-align:left; cursor:pointer;
+  transition: all .2s;
+  color:#2d3436;
+}
+.option:hover { border-color:#a29bfe; background:#faf9ff; }
+.option.correct { background: linear-gradient(135deg,#00b894,#55efc4); color:#fff; border-color:#00b894; animation: bounceIn .5s; }
+.option.wrong { background: linear-gradient(135deg,#ff7675,#fab1a0); color:#fff; border-color:#ff7675; animation: shake .4s; }
+.option.disabled { pointer-events:none; opacity:.6; }
+@keyframes bounceIn { 0%,100% { transform:scale(1);} 40% { transform:scale(1.06);} }
+@keyframes shake { 0%,100% { transform: translateX(0);} 20% { transform: translateX(-8px);} 40% { transform: translateX(8px);} 60% { transform: translateX(-6px);} 80% { transform: translateX(6px);} }
+
+/* ----- Minigame: match ----- */
+.match-grid { display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin: 14px 0; }
+.match-cell {
+  padding: 14px 10px;
+  border: 3px solid #f1f2f6;
+  border-radius: 14px;
+  background:#fff;
+  font-weight:700; font-size:16px;
+  text-align:center; cursor:pointer;
+  transition: all .2s;
+}
+.match-cell:hover { border-color:#a29bfe; }
+.match-cell.selected { border-color:#6c5ce7; background:#faf9ff; transform: scale(1.02); }
+.match-cell.matched { background: linear-gradient(135deg,#00b894,#55efc4); color:#fff; border-color:#00b894; pointer-events:none; }
+.match-cell.wrong-flash { background: linear-gradient(135deg,#ff7675,#fab1a0); color:#fff; border-color:#ff7675; }
+
+/* ----- Minigame: fill-in ----- */
+.fill-sentence { font-size:19px; font-weight:600; line-height:1.6; margin: 14px 0; }
+.fill-input {
+  width:100%; padding:14px 16px;
+  border:3px solid #f1f2f6; border-radius:14px;
+  font-family:inherit; font-size:18px; font-weight:600;
+  text-align:center;
+}
+.fill-input:focus { outline:none; border-color:#6c5ce7; }
+
+/* ----- Minigame: tap-error ----- */
+.tap-words { display:flex; flex-wrap:wrap; gap:8px; margin: 14px 0; justify-content:center; }
+.tap-word {
+  padding: 10px 16px;
+  border: 3px solid #f1f2f6; border-radius:14px;
+  background:#fff; font-weight:700; font-size:17px;
+  cursor:pointer; transition:all .2s;
+}
+.tap-word:hover { border-color:#a29bfe; }
+.tap-word.error-correct { background: linear-gradient(135deg,#00b894,#55efc4); color:#fff; border-color:#00b894; }
+.tap-word.error-wrong { background: linear-gradient(135deg,#ff7675,#fab1a0); color:#fff; border-color:#ff7675; animation: shake .4s; }
+
+/* ----- Minigame: sentence builder ----- */
+.builder-zone {
+  min-height: 60px; padding: 12px;
+  border: 3px dashed #d6d4f5; border-radius: 14px;
+  margin: 12px 0;
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  background:#faf9ff;
+}
+.builder-bank { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px; justify-content:center; }
+.word-chip {
+  padding: 10px 16px;
+  background: linear-gradient(135deg,#fff,#faf9ff);
+  border: 2px solid #d6d4f5;
+  border-radius: 12px;
+  font-weight:700; font-size:16px;
+  cursor:pointer; transition: all .2s;
+  user-select:none;
+}
+.word-chip:hover { transform: scale(1.05); border-color:#6c5ce7; }
+.word-chip.placed { background: linear-gradient(135deg,#6c5ce7,#a29bfe); color:#fff; border-color:#6c5ce7; }
+.word-chip.dim { opacity:.3; pointer-events:none; }
+
+.feedback { margin-top: 12px; }
+.feedback .ok { color:#00b894; font-weight:700; }
+.feedback .no { color:#ff7675; font-weight:700; }
+
+/* ----- Summary ----- */
+.score-circle {
+  width: 180px; height: 180px;
+  margin: 12px auto 18px;
+  border-radius: 50%;
+  background: conic-gradient(#6c5ce7 0%, #fd79a8 var(--p,75%), #f1f2f6 var(--p,75%));
+  display:flex; align-items:center; justify-content:center;
+  position: relative;
+  box-shadow: 0 12px 30px rgba(108,92,231,.25);
+}
+.score-circle::before {
+  content:''; position:absolute; inset:14px;
+  background:#fff; border-radius:50%;
+}
+.score-text { position:relative; z-index:1; text-align:center; }
+.score-num { font-size:42px; font-weight:700; background: linear-gradient(135deg,#6c5ce7,#fd79a8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; }
+.score-out { font-size:14px; color:#636e72; }
+
+.stars { font-size:36px; text-align:center; margin: 6px 0 12px; letter-spacing: 8px; }
+
+.stat-row { display:flex; justify-content:space-between; padding: 12px 16px; background:#faf9ff; border-radius:14px; margin-bottom:8px; font-weight:600; }
+.stat-row .v { color:#6c5ce7; }
+
+.mistake { padding: 12px 14px; background: #fff5f5; border-left:4px solid #ff7675; border-radius:10px; margin-bottom:8px; font-size:14px; }
+.mistake .q { font-weight:700; margin-bottom:4px; }
+.mistake .right { color:#00b894; font-weight:700; }
+.mistake .your { color:#ff7675; text-decoration: line-through; }
+.mistake .exp { color:#636e72; font-size:13px; margin-top:4px; }
+
+/* ----- Confetti ----- */
+.confetti { position:fixed; top:-10px; width:10px; height:14px; opacity:.9; pointer-events:none; animation: fall 3s linear forwards; z-index: 100; }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity:0; } }
+
+/* ----- Misc ----- */
+.row-2 { display:flex; gap:10px; }
+.row-2 .btn { margin-top: 12px; }
+.tag { display:inline-block; padding: 3px 10px; border-radius: 999px; font-size:12px; font-weight:600; margin-right: 6px; }
+.tag-purple { background:#ede9ff; color:#6c5ce7; }
+.tag-pink { background:#ffe5f0; color:#fd79a8; }
+
+.reveal {
+  background: linear-gradient(135deg,#dff9fb,#c7ecee);
+  border-color:#74b9ff;
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="day-pill">DAY 1 / 10 🌅</div>
+    <div id="hearts" class="heart-bar">🟣🟣🟣🟣🟣🟣</div>
+  </div>
+  <div class="progress-track"><div id="progress" class="progress-fill"></div></div>
+
+  <!-- 1. WELCOME -->
+  <section class="section active" id="sec-welcome">
+    <span class="big-emoji">🌅</span>
+    <h1 class="title">Simple Present</h1>
+    <h2 class="subtitle">วันนี้เราจะเรียน "ปัจจุบันธรรมดา" 🎯<br>ใช้เวลาประมาณ 20 นาที</h2>
+    <div class="card gradient">
+      <h3>📋 สิ่งที่จะได้ทำวันนี้</h3>
+      <div class="bullet"><span class="bullet-icon">🎯</span><div class="bullet-text">วัตถุประสงค์การเรียนรู้</div></div>
+      <div class="bullet"><span class="bullet-icon">📚</span><div class="bullet-text">บทเรียน + ตัวอย่าง 5 ประโยค</div></div>
+      <div class="bullet"><span class="bullet-icon">🎮</span><div class="bullet-text">เกมฝึกทักษะ 8 เกม</div></div>
+      <div class="bullet"><span class="bullet-icon">📝</span><div class="bullet-text">ข้อสอบ Multiple Choice 15 ข้อ</div></div>
+      <div class="bullet"><span class="bullet-icon">🏆</span><div class="bullet-text">สรุปคะแนน + รีวิวข้อผิด</div></div>
+    </div>
+    <button class="btn btn-primary" onclick="goTo('sec-objectives')">เริ่มเลย! Let's go ➡️</button>
+  </section>
+
+  <!-- 2. OBJECTIVES -->
+  <section class="section" id="sec-objectives">
+    <h1 class="title">🎯 Learning Objectives</h1>
+    <h2 class="subtitle">วัตถุประสงค์การเรียนรู้</h2>
+    <div class="card gradient">
+      <div class="bullet"><span class="bullet-icon">①</span><div class="bullet-text"><b>เข้าใจการใช้ Simple Present</b><small>Understand when to use Simple Present (routines, facts, habits)</small></div></div>
+      <div class="bullet"><span class="bullet-icon">②</span><div class="bullet-text"><b>รู้จักรูปประโยคบอกเล่า ปฏิเสธ คำถาม</b><small>Learn affirmative, negative, and question forms</small></div></div>
+      <div class="bullet"><span class="bullet-icon">③</span><div class="bullet-text"><b>ใช้ Simple Present ในประโยคจริง</b><small>Use Simple Present correctly in real-life sentences</small></div></div>
+    </div>
+    <button class="btn btn-primary" onclick="goTo('sec-lesson')">โอเค! Got it ✨</button>
+  </section>
+
+  <!-- 3. LESSON -->
+  <section class="section" id="sec-lesson">
+    <h1 class="title">📚 Mini-Lesson</h1>
+    <h2 class="subtitle">บทเรียนสั้น ๆ — 1 นาที</h2>
+
+    <div class="card">
+      <h3>🎯 ใช้เมื่อไหร่? When to use?</h3>
+      <div class="bullet"><span class="bullet-icon">🔁</span><div class="bullet-text"><b>Habits & routines</b> — นิสัย/กิจวัตร<small>I wake up at 7 every day.</small></div></div>
+      <div class="bullet"><span class="bullet-icon">🌍</span><div class="bullet-text"><b>Facts & general truths</b> — ข้อเท็จจริง<small>The sun rises in the east.</small></div></div>
+      <div class="bullet"><span class="bullet-icon">🕐</span><div class="bullet-text"><b>Schedules</b> — ตารางเวลา<small>The train leaves at 8 AM.</small></div></div>
+    </div>
+
+    <div class="card">
+      <h3>✍️ Forms — รูปกริยา</h3>
+      <div class="bullet"><span class="bullet-icon">🟢</span><div class="bullet-text"><b>I / You / We / They</b> + verb (base)<small>They <b style="color:#6c5ce7">play</b> football.</small></div></div>
+      <div class="bullet"><span class="bullet-icon">🟣</span><div class="bullet-text"><b>He / She / It</b> + verb<b style="color:#fd79a8">-s</b><small>She <b style="color:#fd79a8">plays</b> football.</small></div></div>
+    </div>
+
+    <div class="card">
+      <h3>❓ Negative & Question</h3>
+      <div class="bullet"><span class="bullet-icon">❌</span><div class="bullet-text"><b>Negative:</b> don't / doesn't + base verb<small>He doesn't eat meat. / They don't like coffee.</small></div></div>
+      <div class="bullet"><span class="bullet-icon">❔</span><div class="bullet-text"><b>Question:</b> Do / Does + subject + base verb?<small>Do you like pizza? / Does he speak English?</small></div></div>
+    </div>
+
+    <button class="btn btn-primary" onclick="goTo('sec-examples')">ดูตัวอย่างเลย! See examples 👀</button>
+  </section>
+
+  <!-- 4. EXAMPLES -->
+  <section class="section" id="sec-examples">
+    <h1 class="title">👀 Examples</h1>
+    <h2 class="subtitle">ตัวอย่าง 5 ประโยค (ไม่นับคะแนน)</h2>
+    <div id="examples-list"></div>
+    <button class="btn btn-primary" onclick="startMinigames()">พร้อมแล้ว! Start practice 🎮</button>
+  </section>
+
+  <!-- 5. MINIGAMES -->
+  <section class="section" id="sec-minigames">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span class="tag tag-purple" id="mg-counter">Game 1 / 8</span>
+      <span class="tag tag-pink">🎮 Skill-building</span>
+    </div>
+    <h1 class="title" id="mg-title">Minigame</h1>
+    <div id="mg-body"></div>
+    <div class="feedback" id="mg-feedback"></div>
+    <div id="mg-controls"></div>
+  </section>
+
+  <!-- 6. EXAM -->
+  <section class="section" id="sec-exam">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+      <span class="tag tag-purple" id="ex-counter">Q 1 / 15</span>
+      <span class="tag tag-pink">📝 Exam</span>
+    </div>
+    <h1 class="title" style="font-size:22px;">Multiple Choice</h1>
+    <div class="q-stem" id="ex-stem"></div>
+    <div id="ex-options"></div>
+    <div class="feedback" id="ex-feedback"></div>
+    <div id="ex-controls"></div>
+  </section>
+
+  <!-- 7. SUMMARY -->
+  <section class="section" id="sec-summary">
+    <h1 class="title" style="text-align:center;">🏆 You did it!</h1>
+    <h2 class="subtitle" style="text-align:center;">วันที่ 1 จบแล้ว — สุดยอดมาก!</h2>
+
+    <div class="score-circle" id="score-circle">
+      <div class="score-text">
+        <div class="score-num" id="score-num">0</div>
+        <div class="score-out" id="score-out">/ 23</div>
+      </div>
+    </div>
+    <div class="stars" id="stars">⭐⭐⭐</div>
+
+    <div class="stat-row"><span>✨ First-try accuracy</span><span class="v" id="stat-firsttry">0%</span></div>
+    <div class="stat-row"><span>🎮 Minigames</span><span class="v" id="stat-mg">0/8</span></div>
+    <div class="stat-row"><span>📝 Exam</span><span class="v" id="stat-ex">0/15</span></div>
+    <div class="stat-row"><span>⏱️ Time</span><span class="v" id="stat-time">0:00</span></div>
+
+    <div id="encouragement" class="card gradient" style="text-align:center; margin-top:14px;"></div>
+
+    <h3 style="margin-top:18px;">📋 Mistakes review</h3>
+    <div id="mistakes-list"></div>
+
+    <button class="btn btn-success" onclick="shareToLine()">📤 Share my score on LINE</button>
+    <button class="btn btn-secondary" onclick="restart()">🔄 Try again</button>
+  </section>
+
+</div>
+
+<script>
+// ============== DATA ==============
+const examples = [
+  { en: "I <b>play</b> football every Saturday.", th: "ฉันเล่นฟุตบอลทุกวันเสาร์", note: "🔁 Routine — happens regularly" },
+  { en: "She <b>works</b> at a hospital.", th: "เธอทำงานที่โรงพยาบาล", note: "🟣 He/She/It → add -s" },
+  { en: "The store <b>opens</b> at 9 AM.", th: "ร้านเปิด 9 โมงเช้า", note: "🕐 Schedule" },
+  { en: "They <b>don't eat</b> meat.", th: "พวกเขาไม่กินเนื้อ", note: "❌ Negative — don't + base verb" },
+  { en: "<b>Does</b> he <b>speak</b> English?", th: "เขาพูดภาษาอังกฤษได้ไหม?", note: "❔ Question — Does + base verb" }
+];
+
+const minigames = [
+  {
+    type: "match",
+    title: "🔗 จับคู่กริยากับรูปเติม -s",
+    instr: "Tap a word on the left, then its -s form on the right.",
+    pairs: [
+      { l: "walk", r: "walks" },
+      { l: "study", r: "studies" },
+      { l: "watch", r: "watches" },
+      { l: "go", r: "goes" }
+    ],
+    hints: ["💡 ส่วนใหญ่แค่เติม -s เฉย ๆ", "💡 ลงท้าย -y → เปลี่ยนเป็น -ies | ลงท้าย -ch/-sh/-x → เติม -es | go → goes"]
+  },
+  {
+    type: "fillblank",
+    title: "✏️ เติมคำในช่องว่าง",
+    sentence: "She _____ at a bank.",
+    hintWord: "(work)",
+    answer: "works",
+    accept: ["works"],
+    hints: ["💡 'She' เป็นบุรุษที่ 3 เอกพจน์", "💡 He/She/It + verb ต้องเติม -s → work + s = ?"],
+    explanation: "She works (3rd person singular → add -s)"
+  },
+  {
+    type: "tap-error",
+    title: "🔍 หาคำที่ผิด!",
+    instr: "Tap the word that's wrong.",
+    words: ["He", "go", "to", "school", "every", "day."],
+    errorIndex: 1,
+    correct: "goes",
+    hints: ["💡 ดูที่กริยา", "💡 'He' ต้องใช้ verb + s"],
+    explanation: "He goes (not 'go') — 3rd person singular needs -s"
+  },
+  {
+    type: "builder",
+    title: "🧱 เรียงคำให้เป็นประโยค",
+    instr: "Tap the words in the correct order.",
+    words: ["English", "I", "well", "speak"],
+    correct: ["I", "speak", "English", "well"],
+    hints: ["💡 เริ่มด้วยประธาน (I)", "💡 Subject + Verb + Object + Adverb"],
+    explanation: "I speak English well. (S + V + O + Adv)"
+  },
+  {
+    type: "fillblank",
+    title: "✏️ เติมคำในช่องว่าง",
+    sentence: "They _____ tennis.",
+    hintWord: "(not / play)",
+    answer: "don't play",
+    accept: ["don't play", "do not play", "dont play"],
+    hints: ["💡 รูปปฏิเสธต้องมี don't หรือ doesn't", "💡 They → don't (ไม่ใช่ doesn't) + base verb"],
+    explanation: "They don't play tennis. (They → don't + base verb)"
+  },
+  {
+    type: "tap-error",
+    title: "🔍 หาคำที่ผิด!",
+    instr: "Tap the word that's wrong.",
+    words: ["Does", "she", "likes", "pizza?"],
+    errorIndex: 2,
+    correct: "like",
+    hints: ["💡 ดูคำหลัง 'Does'", "💡 หลัง Do/Does ใช้ BASE verb (ไม่เติม -s)"],
+    explanation: "Does she like pizza? — after Does, use BASE verb."
+  },
+  {
+    type: "builder",
+    title: "🧱 เรียงประโยคคำถาม",
+    instr: "Tap the words in the correct order.",
+    words: ["live?", "he", "Where", "does"],
+    correct: ["Where", "does", "he", "live?"],
+    hints: ["💡 Wh-word มาก่อน", "💡 Wh-word + does + subject + base verb?"],
+    explanation: "Where does he live? (Wh + does + subject + base verb)"
+  },
+  {
+    type: "match",
+    title: "🔗 จับคู่ประธานกับกริยาที่ถูกต้อง",
+    instr: "Tap a subject, then the matching verb form.",
+    pairs: [
+      { l: "I", r: "play" },
+      { l: "She", r: "plays" },
+      { l: "They", r: "play" },
+      { l: "It", r: "plays" }
+    ],
+    hints: ["💡 He / She / It → verb + s", "💡 I / You / We / They → base verb"]
+  }
+];
+
+const exam = [
+  { q: "She _____ to school by bus.", opts: ["go", "goes", "going", "is go"], a: 1, hints: ["💡 'She' = 3rd person singular", "💡 He/She/It → verb + s"], exp: "She goes (3rd person singular → add -s)" },
+  { q: "They _____ Thai food.", opts: ["likes", "liking", "like", "is like"], a: 2, hints: ["💡 'They' เป็นพหูพจน์", "💡 I/You/We/They → base verb"], exp: "They like (plural subject → no -s)" },
+  { q: "My father _____ in Bangkok.", opts: ["work", "works", "working", "is work"], a: 1, hints: ["💡 'My father' = he", "💡 He → verb + s"], exp: "My father works (3rd person singular)" },
+  { q: "Which sentence is correct?", opts: ["He don't like coffee.", "He doesn't likes coffee.", "He doesn't like coffee.", "He not likes coffee."], a: 2, hints: ["💡 He → doesn't (ไม่ใช่ don't)", "💡 หลัง doesn't → BASE verb"], exp: "He doesn't like coffee. (doesn't + base verb)" },
+  { q: "_____ you eat breakfast every day?", opts: ["Do", "Does", "Are", "Is"], a: 0, hints: ["💡 You ใช้ Do หรือ Does?", "💡 I/You/We/They → Do"], exp: "Do you eat... (You → Do)" },
+  { q: "_____ your sister study English?", opts: ["Do", "Does", "Is", "Are"], a: 1, hints: ["💡 'Your sister' = she", "💡 He/She/It → Does"], exp: "Does your sister study... (sister = she → Does)" },
+  { q: "Which is the correct -s form of 'study'?", opts: ["studys", "studies", "studyes", "studyies"], a: 1, hints: ["💡 ลงท้ายด้วยพยัญชนะ + y", "💡 เปลี่ยน y → i แล้วเติม -es"], exp: "studies (consonant + y → -ies)" },
+  { q: "Which is the correct -s form of 'fix'?", opts: ["fixs", "fixes", "fixies", "fixxes"], a: 1, hints: ["💡 ลงท้ายด้วย -x", "💡 ลงท้าย -x, -ch, -sh, -ss → เติม -es"], exp: "fixes (ends in -x → add -es)" },
+  { q: "We use Simple Present to talk about:", opts: ["Something happening right now", "Routines and facts", "Past events", "Future plans"], a: 1, hints: ["💡 ใช้บ่อยที่สุดเพื่ออะไร?", "💡 นิสัย กิจวัตร และข้อเท็จจริง"], exp: "Simple Present = routines, habits, facts." },
+  { q: "Which sentence describes a routine?", opts: ["She is playing tennis now.", "She plays tennis every Sunday.", "She played tennis yesterday.", "She will play tennis tomorrow."], a: 1, hints: ["💡 หาคำบอกว่าทำซ้ำ ๆ", "💡 'every Sunday' = routine"], exp: "She plays tennis every Sunday. ('every Sunday' = routine)" },
+  { q: "Choose the correct question form.", opts: ["Where he lives?", "Where does he lives?", "Where does he live?", "Where he does live?"], a: 2, hints: ["💡 ต้องมี 'does' สำหรับคำถาม he/she/it", "💡 หลัง does ใช้ BASE verb"], exp: "Where does he live? (Wh + does + subj + base)" },
+  { q: "My cat _____ milk every morning.", opts: ["drink", "drinks", "drinking", "is drink"], a: 1, hints: ["💡 'My cat' = it", "💡 It → verb + s"], exp: "My cat drinks (cat = it → +s)" },
+  { q: "I _____ TV after school.", opts: ["watchs", "watches", "watch", "watching"], a: 2, hints: ["💡 'I' ใช้รูปไหน?", "💡 I/You/We/They → base verb"], exp: "I watch (I → base verb, no -s)" },
+  { q: "She _____ pizza on weekends.", opts: ["doesn't eats", "don't eat", "doesn't eat", "not eat"], a: 2, hints: ["💡 She → doesn't หรือ don't?", "💡 หลัง doesn't → BASE verb"], exp: "She doesn't eat (doesn't + base verb)" },
+  { q: "The train _____ at 8:30 AM every day.", opts: ["leave", "leaves", "leaving", "is leaves"], a: 1, hints: ["💡 'The train' = it", "💡 'every day' + train (it) → ?"], exp: "The train leaves (schedule + 3rd person → leaves)" }
+];
+
+// ============== STATE ==============
+const state = {
+  startTime: Date.now(),
+  mgIndex: 0,
+  exIndex: 0,
+  attempt: 0, // 0,1,2 — current question attempt
+  mgFirstTry: 0, mgFinalCorrect: 0,
+  exFirstTry: 0, exFinalCorrect: 0,
+  mistakes: [], // {type, q, your, right, exp}
+  // per-question helpers
+  mgPicked: [], mgMatched: 0, mgPairsTotal: 0, mgSelectedLeft: null,
+  builderPlaced: [], builderRemaining: []
+};
+
+const TOTAL_GRADED = minigames.length + exam.length; // 8 + 15 = 23
+
+function $(id){ return document.getElementById(id); }
+function goTo(id){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  updateProgress();
+}
+function updateProgress(){
+  const order = ['sec-welcome','sec-objectives','sec-lesson','sec-examples','sec-minigames','sec-exam','sec-summary'];
+  const active = document.querySelector('.section.active').id;
+  let p = (order.indexOf(active) / (order.length - 1)) * 100;
+  if (active === 'sec-minigames') {
+    p = (4/(order.length-1))*100 + (state.mgIndex/minigames.length) * (1/(order.length-1)) * 100;
+  } else if (active === 'sec-exam') {
+    p = (5/(order.length-1))*100 + (state.exIndex/exam.length) * (1/(order.length-1)) * 100;
+  }
+  $('progress').style.width = p + '%';
+}
+
+// ============== EXAMPLES ==============
+function renderExamples(){
+  const html = examples.map(e => `
+    <div class="example-line">
+      ${e.en}
+      <span class="th">${e.th}</span>
+      <span class="note">${e.note}</span>
+    </div>`).join('');
+  $('examples-list').innerHTML = html;
+}
+
+// ============== MINIGAMES ==============
+function startMinigames(){
+  state.mgIndex = 0;
+  goTo('sec-minigames');
+  renderMinigame();
+}
+
+function renderMinigame(){
+  const mg = minigames[state.mgIndex];
+  state.attempt = 0;
+  $('mg-counter').textContent = `Game ${state.mgIndex+1} / ${minigames.length}`;
+  $('mg-title').textContent = mg.title;
+  $('mg-feedback').innerHTML = '';
+  $('mg-controls').innerHTML = '';
+
+  if (mg.type === 'match') renderMatch(mg);
+  else if (mg.type === 'fillblank') renderFillBlank(mg);
+  else if (mg.type === 'tap-error') renderTapError(mg);
+  else if (mg.type === 'builder') renderBuilder(mg);
+  updateProgress();
+}
+
+function renderMatch(mg){
+  const lefts = mg.pairs.map(p=>p.l);
+  const rights = shuffle(mg.pairs.map(p=>p.r));
+  state.mgMatched = 0;
+  state.mgPairsTotal = mg.pairs.length;
+  state.mgSelectedLeft = null;
+
+  const html = `
+    <p style="color:#636e72;font-size:14px;margin-bottom:6px;">${mg.instr || ''}</p>
+    <div class="match-grid">
+      <div>${lefts.map((w,i)=>`<button class="match-cell" data-side="l" data-val="${w}" onclick="matchTap(this)">${w}</button>`).join('')}</div>
+      <div>${rights.map((w,i)=>`<button class="match-cell" data-side="r" data-val="${w}" onclick="matchTap(this)">${w}</button>`).join('')}</div>
+    </div>
+  `;
+  $('mg-body').innerHTML = html;
+  // restructure to side-by-side rows for cleaner look:
+  const grid = document.querySelector('#mg-body .match-grid');
+  grid.innerHTML = '';
+  for(let i=0; i<Math.max(lefts.length, rights.length); i++){
+    if (lefts[i]) {
+      const b = document.createElement('button');
+      b.className = 'match-cell'; b.dataset.side='l'; b.dataset.val = lefts[i]; b.textContent = lefts[i];
+      b.onclick = () => matchTap(b);
+      grid.appendChild(b);
+    }
+    if (rights[i]) {
+      const b = document.createElement('button');
+      b.className = 'match-cell'; b.dataset.side='r'; b.dataset.val = rights[i]; b.textContent = rights[i];
+      b.onclick = () => matchTap(b);
+      grid.appendChild(b);
+    }
+  }
+}
+function matchTap(btn){
+  const mg = minigames[state.mgIndex];
+  if (btn.classList.contains('matched')) return;
+  if (btn.dataset.side === 'l') {
+    document.querySelectorAll('.match-cell[data-side="l"]').forEach(x => x.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.mgSelectedLeft = btn;
+  } else {
+    if (!state.mgSelectedLeft) return;
+    const lVal = state.mgSelectedLeft.dataset.val;
+    const rVal = btn.dataset.val;
+    const valid = mg.pairs.some(p => p.l === lVal && p.r === rVal);
+    if (valid) {
+      state.mgSelectedLeft.classList.remove('selected');
+      state.mgSelectedLeft.classList.add('matched');
+      btn.classList.add('matched');
+      state.mgSelectedLeft = null;
+      state.mgMatched++;
+      if (state.mgMatched === state.mgPairsTotal) mgWin();
+    } else {
+      btn.classList.add('wrong-flash');
+      state.mgSelectedLeft.classList.add('wrong-flash');
+      const tmp1 = state.mgSelectedLeft; const tmp2 = btn;
+      setTimeout(()=>{ tmp1.classList.remove('wrong-flash','selected'); tmp2.classList.remove('wrong-flash'); }, 600);
+      state.mgSelectedLeft = null;
+      mgFail();
+    }
+  }
+}
+
+function renderFillBlank(mg){
+  const html = `
+    <div class="fill-sentence">${mg.sentence.replace('_____','<span style="color:#fd79a8;font-weight:700;">_____</span>')} <span style="color:#636e72;font-size:15px;">${mg.hintWord || ''}</span></div>
+    <input type="text" class="fill-input" id="fill-input" placeholder="พิมพ์คำตอบที่นี่..." autocomplete="off">
+  `;
+  $('mg-body').innerHTML = html;
+  $('mg-controls').innerHTML = `<button class="btn btn-primary" onclick="checkFill()">ตรวจคำตอบ Check ✓</button>`;
+  $('fill-input').focus();
+  $('fill-input').addEventListener('keypress', e => { if (e.key==='Enter') checkFill(); });
+}
+function checkFill(){
+  const mg = minigames[state.mgIndex];
+  const val = $('fill-input').value.trim().toLowerCase();
+  const ok = mg.accept.map(a => a.toLowerCase()).includes(val);
+  if (ok) {
+    $('fill-input').style.borderColor = '#00b894';
+    $('fill-input').style.background = '#e6fcef';
+    mgWin();
+  } else {
+    $('fill-input').style.borderColor = '#ff7675';
+    $('fill-input').style.background = '#ffe0de';
+    setTimeout(()=>{ $('fill-input').style.background = '#fff'; $('fill-input').style.borderColor='#f1f2f6'; }, 700);
+    mgFail();
+  }
+}
+
+function renderTapError(mg){
+  const html = `
+    <p style="color:#636e72;font-size:14px;margin-bottom:6px;">${mg.instr}</p>
+    <div class="tap-words">
+      ${mg.words.map((w,i)=>`<button class="tap-word" data-i="${i}" onclick="tapErrorPick(${i})">${w}</button>`).join('')}
+    </div>
+  `;
+  $('mg-body').innerHTML = html;
+}
+function tapErrorPick(i){
+  const mg = minigames[state.mgIndex];
+  const btns = document.querySelectorAll('.tap-word');
+  if (i === mg.errorIndex) {
+    btns[i].classList.add('error-correct');
+    btns[i].textContent = `${mg.words[i]} → ${mg.correct}`;
+    btns.forEach(b => b.style.pointerEvents='none');
+    mgWin();
+  } else {
+    btns[i].classList.add('error-wrong');
+    setTimeout(()=> btns[i].classList.remove('error-wrong'), 700);
+    mgFail();
+  }
+}
+
+function renderBuilder(mg){
+  state.builderPlaced = [];
+  state.builderRemaining = [...mg.words];
+  const html = `
+    <p style="color:#636e72;font-size:14px;margin-bottom:6px;">${mg.instr}</p>
+    <div class="builder-zone" id="builder-zone"><span style="color:#a29bfe;font-size:14px;">tap words below to build...</span></div>
+    <div class="builder-bank" id="builder-bank"></div>
+  `;
+  $('mg-body').innerHTML = html;
+  $('mg-controls').innerHTML = `
+    <div class="row-2">
+      <button class="btn btn-secondary" style="flex:1;" onclick="builderClear()">↺ ล้าง</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="builderCheck()">ตรวจ ✓</button>
+    </div>
+  `;
+  renderBuilderBank();
+}
+function renderBuilderBank(){
+  const mg = minigames[state.mgIndex];
+  const bank = $('builder-bank');
+  bank.innerHTML = mg.words.map((w,i)=>{
+    const used = state.builderPlaced.includes(i);
+    return `<button class="word-chip ${used?'dim':''}" onclick="builderAdd(${i})">${w}</button>`;
+  }).join('');
+  const zone = $('builder-zone');
+  if (state.builderPlaced.length === 0) {
+    zone.innerHTML = '<span style="color:#a29bfe;font-size:14px;">tap words below to build...</span>';
+  } else {
+    zone.innerHTML = state.builderPlaced.map((idx,pos)=>`<button class="word-chip placed" onclick="builderRemove(${pos})">${mg.words[idx]}</button>`).join('');
+  }
+}
+function builderAdd(i){
+  if (state.builderPlaced.includes(i)) return;
+  state.builderPlaced.push(i);
+  renderBuilderBank();
+}
+function builderRemove(pos){
+  state.builderPlaced.splice(pos,1);
+  renderBuilderBank();
+}
+function builderClear(){ state.builderPlaced=[]; renderBuilderBank(); }
+function builderCheck(){
+  const mg = minigames[state.mgIndex];
+  const built = state.builderPlaced.map(i=>mg.words[i]);
+  if (JSON.stringify(built) === JSON.stringify(mg.correct)) {
+    mgWin();
+  } else {
+    mgFail();
+  }
+}
+
+// Minigame win/fail
+function mgWin(){
+  const mg = minigames[state.mgIndex];
+  if (state.attempt === 0) state.mgFirstTry++;
+  state.mgFinalCorrect++;
+  $('mg-feedback').innerHTML = `<div class="card success"><b style="color:#00b894;">✅ ถูกต้อง! Correct!</b><br><small>${mg.explanation || ''}</small></div>`;
+  $('mg-controls').innerHTML = `<button class="btn btn-primary" onclick="nextMinigame()">${state.mgIndex+1<minigames.length?'ถัดไป Next ➡️':'ไปข้อสอบกัน! Go to Exam 📝'}</button>`;
+  if (state.mgIndex+1 === minigames.length) celebrate(8);
+}
+function mgFail(){
+  const mg = minigames[state.mgIndex];
+  state.attempt++;
+  if (state.attempt < 3) {
+    const hint = mg.hints[Math.min(state.attempt-1, mg.hints.length-1)];
+    $('mg-feedback').innerHTML = `<div class="card hint"><b>❌ ลองใหม่อีกครั้ง! Try again — Hint ${state.attempt}/2</b><br>${hint}</div>`;
+  } else {
+    // exhausted
+    $('mg-feedback').innerHTML = `<div class="card reveal"><b>📖 เฉลย:</b> ${mg.explanation || mg.correct || (mg.accept && mg.accept[0])}</div>`;
+    state.mistakes.push({ type:'minigame', q: mg.title, right: mg.explanation || (mg.accept && mg.accept[0]) || mg.correct || '—', exp: mg.explanation || '' });
+    $('mg-controls').innerHTML = `<button class="btn btn-primary" onclick="nextMinigame()">${state.mgIndex+1<minigames.length?'ถัดไป Next ➡️':'ไปข้อสอบกัน! Go to Exam 📝'}</button>`;
+  }
+}
+function nextMinigame(){
+  state.mgIndex++;
+  if (state.mgIndex >= minigames.length) startExam();
+  else renderMinigame();
+}
+
+// ============== EXAM ==============
+function startExam(){
+  state.exIndex = 0;
+  goTo('sec-exam');
+  renderExam();
+}
+function renderExam(){
+  const q = exam[state.exIndex];
+  state.attempt = 0;
+  $('ex-counter').textContent = `Q ${state.exIndex+1} / ${exam.length}`;
+  $('ex-stem').textContent = q.q;
+  $('ex-feedback').innerHTML = '';
+  $('ex-controls').innerHTML = '';
+  $('ex-options').innerHTML = q.opts.map((o,i)=>`<button class="option" data-i="${i}" onclick="examPick(${i})">${String.fromCharCode(65+i)}) ${o}</button>`).join('');
+  updateProgress();
+}
+function examPick(i){
+  const q = exam[state.exIndex];
+  const btns = document.querySelectorAll('#ex-options .option');
+  if (i === q.a) {
+    btns[i].classList.add('correct');
+    btns.forEach(b=>b.classList.add('disabled'));
+    if (state.attempt === 0) state.exFirstTry++;
+    state.exFinalCorrect++;
+    $('ex-feedback').innerHTML = `<div class="card success"><b style="color:#00b894;">✅ ถูกต้อง!</b><br><small>${q.exp}</small></div>`;
+    $('ex-controls').innerHTML = `<button class="btn btn-primary" onclick="nextExam()">${state.exIndex+1<exam.length?'ข้อถัดไป Next ➡️':'ดูสรุป See summary 🏆'}</button>`;
+    if (state.exIndex+1 === exam.length) celebrate(20);
+  } else {
+    btns[i].classList.add('wrong');
+    state.attempt++;
+    if (state.attempt < 3) {
+      const hint = q.hints[Math.min(state.attempt-1, q.hints.length-1)];
+      $('ex-feedback').innerHTML = `<div class="card hint"><b>❌ ลองใหม่! Try again — Hint ${state.attempt}/2</b><br>${hint}</div>`;
+      setTimeout(()=>{
+        btns[i].classList.remove('wrong');
+        btns[i].classList.add('disabled');
+      }, 700);
+    } else {
+      // reveal correct
+      btns[q.a].classList.add('correct');
+      btns.forEach(b=>b.classList.add('disabled'));
+      $('ex-feedback').innerHTML = `<div class="card reveal"><b>📖 เฉลย:</b> ${String.fromCharCode(65+q.a)}) ${q.opts[q.a]}<br><small>${q.exp}</small></div>`;
+      state.mistakes.push({ type:'exam', q: q.q, your:'', right: q.opts[q.a], exp: q.exp });
+      $('ex-controls').innerHTML = `<button class="btn btn-primary" onclick="nextExam()">${state.exIndex+1<exam.length?'ข้อถัดไป Next ➡️':'ดูสรุป See summary 🏆'}</button>`;
+    }
+  }
+}
+function nextExam(){
+  state.exIndex++;
+  if (state.exIndex >= exam.length) showSummary();
+  else renderExam();
+}
+
+// ============== SUMMARY ==============
+function showSummary(){
+  goTo('sec-summary');
+  const total = state.mgFinalCorrect + state.exFinalCorrect;
+  const firstTry = state.mgFirstTry + state.exFirstTry;
+  const pct = Math.round((firstTry / TOTAL_GRADED) * 100);
+  // animate score
+  let n = 0;
+  const target = total;
+  const step = Math.max(1, Math.ceil(target/30));
+  const t = setInterval(()=>{
+    n = Math.min(target, n+step);
+    $('score-num').textContent = n;
+    if (n>=target) clearInterval(t);
+  }, 30);
+  $('score-out').textContent = `/ ${TOTAL_GRADED}`;
+  // circle progress
+  $('score-circle').style.setProperty('--p', pct+'%');
+  // stars
+  let stars = '⭐⭐⭐';
+  if (pct < 60) stars = '⭐⭐';
+  if (pct < 40) stars = '⭐';
+  if (pct < 20) stars = '✨ Keep practicing!';
+  $('stars').textContent = stars;
+  $('stat-firsttry').textContent = pct+'%';
+  $('stat-mg').textContent = `${state.mgFinalCorrect}/${minigames.length}`;
+  $('stat-ex').textContent = `${state.exFinalCorrect}/${exam.length}`;
+  const sec = Math.floor((Date.now()-state.startTime)/1000);
+  $('stat-time').textContent = `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+  // encouragement
+  let msg = '';
+  if (pct >= 90) msg = '🎉 สุดยอดมาก! เก่งจริง ๆ! Outstanding work — you nailed it!';
+  else if (pct >= 70) msg = '👏 ทำได้ดีมาก! Great job — keep it up!';
+  else if (pct >= 50) msg = '💪 ผ่านแล้ว! ลองอีกครั้งจะเก่งขึ้นแน่นอน Good effort — practice makes perfect!';
+  else msg = '🌱 ไม่เป็นไร! ลองทบทวนแล้วทำใหม่อีกรอบนะ Don\'t give up — review and try again!';
+  $('encouragement').innerHTML = `<b>${msg}</b>`;
+  // mistakes
+  if (state.mistakes.length === 0) {
+    $('mistakes-list').innerHTML = '<div class="card success" style="text-align:center;"><b style="color:#00b894;">🌟 No mistakes! Perfect run!</b></div>';
+  } else {
+    $('mistakes-list').innerHTML = state.mistakes.map(m =>
+      `<div class="mistake"><div class="q">${m.q}</div>
+        <div><span class="right">✓ ${m.right}</span></div>
+        ${m.exp?`<div class="exp">${m.exp}</div>`:''}
+      </div>`
+    ).join('');
+  }
+  celebrate(30);
+}
+
+// ============== UTILS ==============
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i=a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function celebrate(count){
+  const colors = ['#6c5ce7','#fd79a8','#00b894','#fdcb6e','#74b9ff','#ffd6ff'];
+  for (let i=0; i<count; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100+'%';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDelay = (Math.random()*0.5)+'s';
+    c.style.animationDuration = (2 + Math.random()*1.5)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 4000);
+  }
+}
+function shareToLine(){
+  const total = state.mgFinalCorrect + state.exFinalCorrect;
+  const firstTry = state.mgFirstTry + state.exFirstTry;
+  const pct = Math.round((firstTry / TOTAL_GRADED) * 100);
+  const txt = `📚 English Day 1 — Simple Present\n🏆 ${total}/${TOTAL_GRADED} correct\n✨ First-try: ${pct}%\nDone! ✅`;
+  const url = `https://line.me/R/msg/text/?${encodeURIComponent(txt)}`;
+  window.open(url, '_blank');
+}
+function restart(){
+  state.mgIndex=0; state.exIndex=0; state.attempt=0;
+  state.mgFirstTry=0; state.mgFinalCorrect=0;
+  state.exFirstTry=0; state.exFinalCorrect=0;
+  state.mistakes=[]; state.startTime = Date.now();
+  goTo('sec-welcome');
+}
+
+// ============== INIT ==============
+renderExamples();
+updateProgress();
+</script>
+</body>
+</html>
